@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialSys – CBTis No. 171</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="pantalla-login">
+  <div class="tarjeta-login">
+
+    <div class="login-encabezado">
+      <div class="login-circulo">SS</div>
+      <h1>SocialSys</h1>
+      <p class="inst">CBTis No. 171 "Mariano Abasolo"</p>
+      <p class="desc">Sistema de Gestión de Servicio Social</p>
+    </div>
+
+    <form class="login-form" id="form-login">
+      <div class="campo">
+        <label for="correo">Correo institucional</label>
+        <input type="email" id="correo" placeholder="usuario@cbtis171.edu.mx" required>
+      </div>
+
+      <div class="campo">
+        <label>Contraseña</label>
+        <div class="pass-wrap">
+          <input type="password" id="contrasena" placeholder="••••••••" required>
+          <button type="button" class="btn-ojo" id="btn-ojo">👁</button>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="rol">Perfil de acceso</label>
+        <select id="rol" required>
+          <option value="" disabled selected>Selecciona tu perfil</option>
+          <option value="alumno">Alumno</option>
+          <option value="coordinador">Coordinador</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </div>
+
+      <p class="login-error" id="login-error"></p>
+      <button type="submit" class="btn-ingresar">Ingresar</button>
+      
+      <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+        ¿No tienes cuenta? <a href="#" id="link-ir-a-registro" style="color: #800020; font-weight: bold; text-decoration: none;">Regístrate aquí</a>
+      </p>
+    </form>
+
+    <form class="login-form" id="form-registro" style="display: none;">
+      <h2 style="text-align: center; color: #800020; margin-bottom: 15px; font-size: 22px;">Crear Cuenta</h2>
+      
+      <div class="campo">
+        <label for="reg-nombre">Nombre(s)</label>
+        <input type="text" id="reg-nombre" placeholder="Ej. Juan" required>
+      </div>
+
+      <div class="campo">
+        <label for="reg-apellido">Apellido(s)</label>
+        <input type="text" id="reg-apellido" placeholder="Ej. Pérez" required>
+      </div>
+
+      <div class="campo">
+        <label for="reg-correo">Correo institucional</label>
+        <input type="email" id="reg-correo" placeholder="alumno@cbtis171.edu.mx" required>
+      </div>
+
+      <div class="campo">
+        <label for="reg-pass">Contraseña</label>
+        <input type="password" id="reg-pass" placeholder="Mínimo 4 caracteres" required>
+      </div>
+
+      <div class="campo">
+        <label for="reg-rol">Tipo de perfil</label>
+        <select id="reg-rol" required>
+          <option value="alumno" selected>Alumno</option>
+          <option value="coordinador">Coordinador</option>
+        </select>
+      </div>
+
+      <p class="login-error" id="mensaje-registro" style="text-align: center;"></p>
+      <button type="submit" class="btn-ingresar">Registrarse</button>
+      
+      <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+        ¿Ya tienes cuenta? <a href="#" id="link-ir-a-login" style="color: #800020; font-weight: bold; text-decoration: none;">Inicia sesión</a>
+      </p>
+    </form>
+
+    <p class="login-pie">Desarrollado por alumnos de Programación · CBTis 171 · 2026</p>
+  </div>
+</div>
+
+<div id="pantalla-alumno" class="oculto">
+
+  <nav class="navbar">
+    <div class="nav-izq">
+      <div class="nav-logo">SS</div>
+      <span class="nav-nombre">SocialSys</span>
+      <span class="nav-rol">Alumno</span>
+    </div>
+    <div class="nav-der">
+      <span class="nav-bienvenida">Hola, <strong id="nombre-alumno">Alumno</strong></span>
+      <button class="btn-salir" id="btn-salir-alumno">Cerrar sesión</button>
+    </div>
+  </nav>
+
+  <div class="contenido">
+
+    <div class="tarjetas-resumen">
+      <div class="tarjeta-res">
+        <p class="res-label">Horas registradas</p>
+        <p class="res-valor" id="a-total">0</p>
+      </div>
+      <div class="tarjeta-res dest">
+        <p class="res-label">Horas validadas</p>
+        <p class="res-valor" id="a-validadas">0</p>
+      </div>
+      <div class="tarjeta-res">
+        <p class="res-label">Pendientes</p>
+        <p class="res-valor" id="a-pendientes">0</p>
+      </div>
+      <div class="tarjeta-res">
+        <p class="res-label">Avance</p>
+        <p class="res-valor" id="a-pct">0%</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="prog-label">
+        Progreso general
+        <span id="a-pct-texto">0%</span>
+      </p>
+      <div class="barra-fondo">
+        <div class="barra-relleno" id="a-barra" style="width:0%"></div>
+      </div>
+      <p class="prog-meta">Meta: <span id="meta-horas">480</span> horas</p>
+    </div>
+
+    <div class="card">
+      <p class="card-titulo">¿Qué deseas hacer?</p>
+      <div class="btns-accion">
+        <button class="btn-acc" data-sec="a-nueva">＋ Registrar actividad</button>
+        <button class="btn-acc" data-sec="a-lista">📋 Mis actividades</button>
+        <button class="btn-acc" data-sec="a-notif">🔔 Notificaciones</button>
+      </div>
+    </div>
+
+    <div class="card seccion oculto" id="a-nueva">
+      <p class="card-titulo">Registrar nueva actividad</p>
+      <form class="form-grid" id="form-actividad">
+        <div class="campo">
+          <label for="a-fecha">Fecha</label>
+          <input type="date" id="a-fecha" required>
+        </div>
+        <div class="campo">
+          <label for="a-desc">Descripción</label>
+          <textarea id="a-desc" rows="3" class="textarea-campo"
+            placeholder="Describe la actividad realizada..." required></textarea>
+        </div>
+        <div class="campo">
+          <label for="a-horas">Horas realizadas</label>
+          <input type="number" id="a-horas" min="0.5" max="12" step="0.5"
+                 placeholder="Ej. 3.5" required>
+        </div>
+        <p class="form-err" id="a-err"></p>
+        <div class="form-btns">
+          <button type="submit" id="btn-guardar-actividad" class="btn-acc">Guardar</button>
+          <button type="button" class="btn-acc secundario" data-hide="a-nueva">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card seccion" id="a-lista">
+      <p class="card-titulo">Mis actividades</p>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th><th>Descripción</th><th>Horas</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="a-tbody">
+            <tr><td colspan="4" class="td-vacio">Aún no tienes actividades registradas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card seccion" id="a-notif">
+      <p class="card-titulo">Notificaciones</p>
+      <div id="a-notif-lista">
+        <p class="sin-datos">No tienes notificaciones nuevas.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div id="pantalla-coordinador" class="oculto">
+
+  <nav class="navbar">
+    <div class="nav-izq">
+      <div class="nav-logo">SS</div>
+      <span class="nav-nombre">SocialSys</span>
+      <span class="nav-rol">Coordinador</span>
+    </div>
+    <div class="nav-der">
+      <span class="nav-bienvenida">Hola, <strong>Coordinador</strong></span>
+      <button class="btn-salir" id="btn-salir-coord">Cerrar sesión</button>
+    </div>
+  </nav>
+
+  <div class="contenido">
+
+    <div class="tarjetas-resumen">
+      <div class="tarjeta-res dest">
+        <p class="res-label">Actividades pendientes</p>
+        <p class="res-valor" id="c-pendientes">0</p>
+      </div>
+      <div class="tarjeta-res">
+        <p class="res-label">Aprobadas</p>
+        <p class="res-valor" id="c-aprobadas">0</p>
+      </div>
+      <div class="tarjeta-res">
+        <p class="res-label">Rechazadas</p>
+        <p class="res-valor" id="c-rechazadas">0</p>
+      </div>
+      <div class="tarjeta-res">
+        <p class="res-label">Total alumnos</p>
+        <p class="res-valor" id="c-alumnos">0</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-titulo">Acciones disponibles</p>
+      <div class="btns-accion">
+        <button class="btn-acc" data-sec="c-pendientes-sec">📋 Actividades pendientes</button>
+        <button class="btn-acc" data-sec="c-historial">🗂 Historial</button>
+        <button class="btn-acc" data-sec="c-reportes">📊 Reportes</button>
+        <button class="btn-acc" data-sec="c-notif">🔔 Notificaciones</button>
+      </div>
+    </div>
+
+    <div class="card seccion" id="c-pendientes-sec">
+      <p class="card-titulo">Actividades pendientes de validación</p>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Alumno</th><th>Fecha</th><th>Descripción</th><th>Horas</th><th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="c-tbody-pend">
+            <tr><td colspan="5" class="td-vacio">No hay actividades pendientes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card seccion" id="c-historial">
+      <p class="card-titulo">Historial de validaciones</p>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Alumno</th><th>Fecha</th><th>Horas</th><th>Resultado</th><th>Observaciones</th>
+            </tr>
+          </thead>
+          <tbody id="c-tbody-hist">
+            <tr><td colspan="5" class="td-vacio">Sin registros aún.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card seccion" id="c-reportes">
+      <p class="card-titulo">Reportes de avance</p>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Alumno</th><th>Horas validadas</th><th>Avance</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="c-tbody-rep">
+            <tr><td colspan="4" class="td-vacio">Sin datos disponibles.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card seccion" id="c-notif">
+      <p class="card-titulo">Notificaciones</p>
+      <div id="c-notif-lista">
+        <p class="sin-datos">No tienes notificaciones nuevas.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div id="pantalla-administrador" class="oculto">
+
+  <nav class="navbar">
+    <div class="nav-izq">
+      <div class="nav-logo">SS</div>
+      <span class="nav-nombre">SocialSys</span>
+      <span class="nav-rol">Administrador</span>
+    </div>
+    <div class="nav-der">
+      <span class="nav-bienvenida">Hola, <strong>Administrador</strong></span>
+      <button class="btn-salir" id="btn-salir-admin">Cerrar sesión</button>
+    </div>
+  </nav>
+
+  <div class="contenido">
+
+    <div class="tarjetas-resumen">
+      <div class="tarjeta-res dest">
+        <p class="res-label">Usuarios registrados</p>
+        <p class="res-valor" id="ad-usuarios">0</p>
+      </div>
+      <div class="tarjeta-res">
+        <p class="res-label">Alumnos activos</p>
+        <p class="res-valor" id="ad-alumnos">0</p>
+      </div>
+      <div class="tarjeta-res">
+        <p class="res-label">Coordinadores</p>
+        <p class="res-valor" id="ad-coords">0</p>
+      </div>
+      <div class="tarjeta-res">
+        <p class="res-label">Periodo activo</p>
+        <p class="res-valor" style="font-size:1rem;" id="ad-periodo">—</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-titulo">Gestión del sistema</p>
+      <div class="btns-accion">
+        <button class="btn-acc" data-sec="ad-usuarios-sec">👥 Gestionar usuarios</button>
+        <button class="btn-acc" data-sec="ad-periodos">📅 Periodos escolares</button>
+        <button class="btn-acc" data-sec="ad-reportes">📊 Reportes globales</button>
+        <button class="btn-acc" data-sec="ad-config">⚙ Configuración</button>
+      </div>
+    </div>
+
+    <div class="card seccion" id="ad-usuarios-sec">
+      <p class="card-titulo">Gestión de usuarios</p>
+      <form class="form-grid" id="form-usuario" style="margin-bottom:24px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="campo">
+            <label for="u-nombre">Nombre</label>
+            <input type="text" id="u-nombre" placeholder="Nombre" required>
+          </div>
+          <div class="campo">
+            <label for="u-apellido">Apellido</label>
+            <input type="text" id="u-apellido" placeholder="Apellido" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="u-correo">Correo</label>
+          <input type="email" id="u-correo" placeholder="correo@cbtis171.edu.mx" required>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="campo">
+            <label for="u-pass">Contraseña</label>
+            <input type="password" id="u-pass" placeholder="••••••••" required>
+          </div>
+          <div class="campo">
+            <label for="u-rol">Rol</label>
+            <select id="u-rol" required>
+              <option value="" disabled selected>Selecciona</option>
+              <option value="alumno">Alumno</option>
+              <option value="coordinador">Coordinador</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+        </div>
+        <p class="form-err" id="u-err"></p>
+        <div class="form-btns">
+          <button type="submit" class="btn-acc">Agregar usuario</button>
+        </div>
+      </form>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="ad-tbody-users">
+            <tr><td colspan="5" class="td-vacio">No hay usuarios registrados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card seccion" id="ad-periodos">
+      <p class="card-titulo">Periodos escolares</p>
+      <form class="form-grid" id="form-periodo" style="margin-bottom:24px;">
+        <div class="campo">
+          <label for="p-nombre">Nombre del periodo</label>
+          <input type="text" id="p-nombre" placeholder="Ej. Enero-Junio 2026" required>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="campo">
+            <label for="p-inicio">Fecha inicio</label>
+            <input type="date" id="p-inicio" required>
+          </div>
+          <div class="campo">
+            <label for="p-fin">Fecha fin</label>
+            <input type="date" id="p-fin" required>
+          </div>
+        </div>
+        <div class="form-btns">
+          <button type="submit" class="btn-acc">Crear periodo</button>
+        </div>
+      </form>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th><th>Inicio</th><th>Fin</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="ad-tbody-periodos">
+            <tr><td colspan="4" class="td-vacio">No hay periodos registrados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card seccion" id="ad-reportes">
+      <p class="card-titulo">Reportes globales</p>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Alumno</th><th>Horas validadas</th><th>Avance</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="ad-tbody-rep">
+            <tr><td colspan="4" class="td-vacio">Sin datos disponibles.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card seccion" id="ad-config">
+      <p class="card-titulo">Configuración del sistema</p>
+      <div class="form-grid">
+        <div class="campo">
+          <label for="cfg-horas">Total de horas requeridas</label>
+          <input type="number" id="cfg-horas" value="480" min="1">
+        </div>
+        <div class="campo">
+          <label for="cfg-inst">Nombre de la institución</label>
+          <input type="text" id="cfg-inst" value='CBTis No. 171 "Mariano Abasolo"'>
+        </div>
+        <div class="form-btns">
+          <button type="button" id="btn-guardar-config" class="btn-acc">
+            Guardar configuración
+          </button>
+        </div>
+        <p id="cfg-ok" style="font-size:0.78rem;min-height:14px;"></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script src="java.js"></script>
+
+</body>
+</html>
